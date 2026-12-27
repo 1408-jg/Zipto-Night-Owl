@@ -1,0 +1,76 @@
+store-nights 896, empty 0, total store cost 2,060,800
+night_day              day       night
+orders            144383.0     29343.0
+gmv             83063651.0  13940154.0
+refunded_gmv     1503783.0    378998.0
+net_gmv         81559868.0  13561156.0
+discount         1693107.0    318079.0
+delivery_fee     2165745.0    339725.0
+goods_margin    17570688.0   2913477.0
+rider_cost       5026270.0   1701894.0
+packaging_cost   1010681.0    205401.0
+store_cost             0.0   2060800.0
+total_cm        13699482.0   -714893.0
+cm_per_order          95.0       -24.0
+night_day          day  night
+goods_margin    121.69  99.29
+delivery_fee     15.00  11.58
+rider_cost       34.81  58.00
+packaging_cost    7.00   7.00
+store_cost        0.00  70.23
+total_cm         94.88 -24.36
+              orders  cm_per_order   total_cm
+cleaned_city                                 
+Hyderabad       5061        -54.67 -276700.42
+Gurugram        5239        -53.49 -280221.90
+Mumbai          8973        -12.34 -110717.87
+Bengaluru      10070         -4.69  -47252.86
+               orders  cm_per_order    total_cm
+hour_band                                      
+00-03 (night)   29343        -24.36  -714893.05
+04-11           30545         95.25  2909276.88
+12-17           49634         96.14  4772017.49
+18-21           49548         95.53  4733085.19
+22-23           14656         87.68  1285102.00
+{
+ "cm_before_store_per_night_order": 45.868075820468256,
+ "breakeven_orders_per_store_night": 50.143808277513216,
+ "avg_orders_per_store_night": 32.74888392857143,
+ "store_nights": 896,
+ "empty_store_nights": 0,
+ "profitable_store_nights": 101,
+ "profitable_stores": 0
+}
+316981
+cleaned_city
+Bengaluru    32123771.74
+Mumbai       29164027.49
+Gurugram     17017372.66
+Hyderabad    16815852.52
+Name: net_gmv, dtype: float64
+16.890390615106547
+night_day
+day      575.300771
+night    475.075972
+Name: gmv, dtype: float64
+night_day
+day      66.584016
+night    80.312170
+Name: on_time_status, dtype: float64
+night_day
+day      94.882926
+night   -24.363325
+Name: cm_per_order, dtype: float64
+Hyderabad -54.673071803991306
+7687 8968 85.71587867975022
+night_day
+day      1.810398
+night    2.718752
+dtype: float64
+3702
+102224
+                  users  night_orders  per_user
+experiment_group                               
+control           20902       13589.0  0.650129
+free_delivery     21098       15754.0  0.746706
+14.854997818945147

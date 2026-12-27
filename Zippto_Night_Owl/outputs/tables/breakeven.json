@@ -1,0 +1,9 @@
+{
+ "cm_before_store_per_night_order": 45.868075820468256,
+ "breakeven_orders_per_store_night": 50.143808277513216,
+ "avg_orders_per_store_night": 32.74888392857143,
+ "store_nights": 896,
+ "empty_store_nights": 0,
+ "profitable_store_nights": 101,
+ "profitable_stores": 0
+}

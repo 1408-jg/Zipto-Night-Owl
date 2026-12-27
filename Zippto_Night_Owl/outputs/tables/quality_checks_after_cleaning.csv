@@ -1,0 +1,10 @@
+check,rows
+invalid status,0
+non-positive GMV on orders,0
+discount larger than GMV,0
+discount without promo code,0
+delivered without delivery time,0
+cancelled with delivery time,0
+unknown customer,0
+unknown store,0
+unknown rider,0

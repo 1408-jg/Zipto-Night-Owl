@@ -1,0 +1,5 @@
+scenario,night_total_cm,cm_per_night_order
+Current (as observed),-714893.0512,-24.363325195106157
+Charge the control night fee to the free-delivery group,-321043.0512,-10.94104390144157
+Remove NIGHT15 discount,-644915.6844,-21.978519047132195
+Raise every night fee by Rs 10,-421463.0512,-14.363325195106158

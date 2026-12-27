@@ -1,0 +1,259 @@
+==================== README.md
+# Zippto Night Owl dataset (v1.1)
+
+India AI Open, Round 2, Data Analyst (Build).
+
+- `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
+- `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
+- `experiment_assignment.csv`: each customer's group (`free_delivery` or `control`) for the night free-delivery experiment.
+- `cost_sheet.json`, `cost_rider_by_hour.csv`: margin, packaging, night store and rider costs.
+- `questions.md`: the 12 business questions and the definitions to use.
+
+v1.1 adds `questions.md` and this README. The data files are unchanged from v1.
+
+==================== questions.md
+# Zippto Night Owl: the 12 business questions
+
+Definitions used in every question:
+- **Night** = orders placed between 00:00 and 04:00 **IST**. Everything else is **day**.
+- **Since launch** = orders placed on or after **28 September 2026, 00:00 IST** (night delivery launched in week 9).
+- Answer on **cleaned** data: delivered orders only, duplicates, test orders and city spellings fixed, timestamps in IST. Refunds are separate negative rows linked by `order_id`.
+- Costs come from `cost_sheet.json` and `cost_rider_by_hour.csv`.
+
+Put each answer, with the query that produced it, in your answer table.
+
+1. How many **delivered orders** are there after cleaning (all 16 weeks)?
+2. What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.
+3. What **share of orders** since launch are night orders (%)?
+4. What is the **average order value** (GMV) of night orders and of day orders since launch?
+5. What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?
+6. What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?
+7. Which **city** has the most negative contribution margin per night order?
+8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?
+9. What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?
+10. How many **duplicate order rows** did you remove?
+11. How many **raw rows** have timestamps stamped in UTC?
+12. Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?
+
+==================== cost_sheet.json
+{
+ "gross_margin_on_goods": 0.22,
+ "packaging_cost_per_order": 7.0,
+ "night_store_cost_per_store_per_night_inr": 2300.0,
+ "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+}
+==================== cost_rider_by_hour.csv
+hour,rider_cost_per_order
+0,58.0
+1,58.0
+2,58.0
+3,58.0
+4,42.0
+5,42.0
+6,34.0
+7,34.0
+8,34.0
+9,34.0
+10,34.0
+11,34.0
+12,34.0
+13,34.0
+14,34.0
+15,34.0
+16,34.0
+17,34.0
+18,34.0
+19,34.0
+20,34.0
+21,34.0
+22,42.0
+23,42.0
+
+                        file    rows  columns  exact_duplicate_rows  blank_cells
+0                 orders.csv  340249       15                  1133       299820
+1              customers.csv   42000        3                     0            0
+2                 stores.csv      28        3                     0            0
+3                 riders.csv     240        2                     0            0
+4  experiment_assignment.csv   42000        3                     0            0
+5     cost_rider_by_hour.csv      24        2                     0            0
+
+ orders
+   order_id customer_id store_id rider_id        city            created_at source_system     status     gmv discount delivery_fee promo_code promised_minutes delivered_minutes is_test
+0  O0070731     C035633   SGUR06  RGUR039    Gurugram  2026-08-24T13:17:47Z    legacy_pos  DELIVERED  675.72      0.0         15.0                          10              13.0   False
+1  O0281663     C000552   SMUM04  RMUM037      mumbai   2026-11-10 18:02:19           app  DELIVERED  491.49      0.0         15.0                          10               9.0   False
+2  O0129039     C001505   SBEN04  RBEN045   Bengaluru   2026-09-22 07:25:16           app  DELIVERED  953.03      0.0         15.0                          10              10.0   False
+3  O0012332     C028320   SBEN02  RBEN015  bengaluru    2026-08-04 12:01:43           app  DELIVERED  881.92      0.0         15.0                          10               9.0   False
+4  O0007271     C016718   SBEN04  RBEN038   Bengaluru   2026-08-09 14:55:58           app  DELIVERED  668.43      0.0         15.0                          10               7.0   False
+
+ customers
+  customer_id       city signup_date
+0     C000000  Bengaluru  2026-04-28
+1     C000001     Mumbai  2026-02-14
+2     C000002     Mumbai  2026-07-30
+3     C000003     Mumbai  2026-06-20
+4     C000004     Mumbai  2025-09-30
+
+ stores
+  store_id       city night_enabled
+0   SBEN00  Bengaluru          True
+1   SBEN01  Bengaluru          True
+2   SBEN02  Bengaluru          True
+3   SBEN03  Bengaluru          True
+4   SBEN04  Bengaluru         False
+
+ riders
+  rider_id       city
+0  RBEN000  Bengaluru
+1  RBEN001  Bengaluru
+2  RBEN002  Bengaluru
+3  RBEN003  Bengaluru
+4  RBEN004  Bengaluru
+
+ experiment_assignment
+  customer_id experiment_group assigned_at
+0     C000000          control  2026-09-28
+1     C000001    free_delivery  2026-09-28
+2     C000002    free_delivery  2026-09-28
+3     C000003    free_delivery  2026-09-28
+4     C000004          control  2026-09-28
+
+ cost_rider_by_hour
+  hour rider_cost_per_order
+0    0                 58.0
+1    1                 58.0
+2    2                 58.0
+3    3                 58.0
+4    4                 42.0
+                    table                column type_in_pandas                key  missing  leading_or_trailing_space  unique               example                                        description
+0                  orders              order_id            str  PK after cleaning        0                          0  336547              O0070731  Order identifier. Refund rows carry the origin...
+1                  orders           customer_id            str       FK customers        0                          0   40403               C035633                               Customer who ordered
+2                  orders              store_id            str          FK stores        0                          0      28                SGUR06                                   Fulfilling store
+3                  orders              rider_id            str          FK riders        0                          0     240               RGUR039                                   Delivering rider
+4                  orders                  city            str                           0                      20665      13              Gurugram             City as typed (inconsistent spellings)
+5                  orders            created_at            str                           0                          0  333070  2026-08-24T13:17:47Z  Row timestamp: app = IST (no suffix), legacy_p...
+6                  orders         source_system            str                           0                          0       2            legacy_pos                          System that wrote the row
+7                  orders                status            str                           0                          0       3             DELIVERED                   DELIVERED, CANCELLED or REFUNDED
+8                  orders                   gmv        float64                           0                          0  105242                675.72       Order value in INR (negative on refund rows)
+9                  orders              discount        float64                           0                          0    5120                   0.0                                    Discount in INR
+10                 orders          delivery_fee        float64                           0                          0       3                  15.0                        Delivery fee charged in INR
+11                 orders            promo_code            str                      280899                          0       3                SAVE15                           Promo code; blank = none
+12                 orders      promised_minutes          int64                           0                          0       2                    10                             Promised delivery time
+13                 orders     delivered_minutes        float64                       18921                          0      25                  13.0       Actual delivery time; blank if not delivered
+14                 orders               is_test           bool                           0                          0       2                 False                                    Test order flag
+15              customers           customer_id            str                 PK        0                          0   42000               C000000                                Customer identifier
+16              customers                  city            str                           0                          0       4             Bengaluru                                          Home city
+17              customers           signup_date            str                           0                          0     400            2026-04-28                                        Signup date
+18                 stores              store_id            str                 PK        0                          0      28                SBEN00                                   Store identifier
+19                 stores                  city            str                           0                          0       4             Bengaluru                                         Store city
+20                 stores         night_enabled           bool                           0                          0       2                  True                           Store takes night orders
+21                 riders              rider_id            str                 PK        0                          0     240               RBEN000                                   Rider identifier
+22                 riders                  city            str                           0                          0       4             Bengaluru                                         Rider city
+23  experiment_assignment           customer_id            str   PK, FK customers        0                          0   42000               C000000                                  Assigned customer
+24  experiment_assignment      experiment_group            str                           0                          0       2               control                           free_delivery or control
+25  experiment_assignment           assigned_at            str                           0                          0       1            2026-09-28                   Assignment date (no time of day)
+26     cost_rider_by_hour                  hour          int64                 PK        0                          0      24                     0                                   Hour of day 0-23
+27     cost_rider_by_hour  rider_cost_per_order        float64                           0                          0       3                  58.0                        Rider cost per order in INR
+
+orders.city
+city
+'Bengaluru'     80300
+'Mumbai'        72839
+'Gurugram'      42640
+'Hyderabad'     42111
+'Bombay'        15687
+'mumbai'        15577
+'bengaluru '    11624
+'Bangalore'     11578
+'BLR'           11501
+'Gurgaon'        9228
+'gurugram'       9088
+'hyderabad '     9041
+'Hyd'            9035
+
+orders.source_system
+source_system
+'app'           238025
+'legacy_pos'    102224
+
+orders.status
+status
+'DELIVERED'    321328
+'REFUNDED'      10128
+'CANCELLED'      8793
+
+orders.promo_code
+promo_code
+''           280899
+'SAVE15'      53726
+'NIGHT15'      5624
+
+orders.promised_minutes
+promised_minutes
+'10'    307854
+'15'     32395
+
+orders.delivery_fee
+delivery_fee
+'15.0'    299102
+'0.0'      26806
+'25.0'     14341
+
+orders.is_test
+is_test
+'False'    339332
+'True'        917
+
+customers.city
+city
+'Bengaluru'    14374
+'Mumbai'       12641
+'Gurugram'      7527
+'Hyderabad'     7458
+
+stores.city
+city
+'Bengaluru'    7
+'Mumbai'       7
+'Gurugram'     7
+'Hyderabad'    7
+
+stores.night_enabled
+night_enabled
+'True'     16
+'False'    12
+
+riders.city
+city
+'Bengaluru'    60
+'Mumbai'       60
+'Gurugram'     60
+'Hyderabad'    60
+
+experiment_assignment.experiment_group
+experiment_group
+'free_delivery'    21098
+'control'          20902
+
+experiment_assignment.assigned_at
+assigned_at
+'2026-09-28'    42000
+                                   foreign_key  unmatched_rows unmatched_values  max_orders_per_parent  dimension_key_unique
+0  orders.customer_id -> customers.customer_id             917      [C_TEST_QA]                    917                  True
+1           orders.store_id -> stores.store_id               0               []                  17733                  True
+2           orders.rider_id -> riders.rider_id               0               []                   2024                  True
+customer_id unique in experiment: True | customers with no assignment: 0
+has_Z_suffix    False   True 
+source_system                
+app            238025       0
+legacy_pos          0  102224
+exact duplicates 1133 | duplicates after normalising 3702 | repeated order_id rows 3702
+refund rows (deduplicated): 10005 | matched: 10005 | original status: <StringArray>
+['DELIVERED']
+Length: 1, dtype: str
+refunds per order, max: 1 | refund share of GMV: 0.2 to 1.0
+refund timestamp lag in hours: 6.0 to 6.0
+refunds whose own night/day differs from the order: 4303
+order period (IST): 2026-08-03 06:00:31 to 2026-11-22 23:59:33
+night orders before launch: 0
+night orders at non night-enabled stores: 0
+store-nights: 896 | with zero delivered orders: 0 | min/max orders: 10 66

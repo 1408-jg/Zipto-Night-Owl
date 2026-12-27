@@ -1,0 +1,75 @@
+# Validation report
+
+69 checks, 69 passed, 0 failed.
+
+| Metric | Python | SQL / expected | Difference | Result |
+|---|---:|---:|---:|---|
+| q10_duplicate_rows_removed | 3,702.0000 | 3,702.0000 | 0.00e+00 | PASS |
+| q11_utc_raw_rows | 102,224.0000 | 102,224.0000 | 0.00e+00 | PASS |
+| q12_lift_pct | 14.8550 | 14.8550 | -3.55e-15 | PASS |
+| q12_night_orders_control | 13,589.0000 | 13,589.0000 | 0.00e+00 | PASS |
+| q12_night_orders_free_delivery | 15,754.0000 | 15,754.0000 | 0.00e+00 | PASS |
+| q12_per_user_control | 0.6501 | 0.6501 | 1.11e-16 | PASS |
+| q12_per_user_free_delivery | 0.7467 | 0.7467 | 1.11e-16 | PASS |
+| q12_users_control | 20,902.0000 | 20,902.0000 | 0.00e+00 | PASS |
+| q12_users_free_delivery | 21,098.0000 | 21,098.0000 | 0.00e+00 | PASS |
+| q1_delivered_orders | 316,981.0000 | 316,981.0000 | 0.00e+00 | PASS |
+| q2_net_gmv_Bengaluru | 32,123,771.7400 | 32,123,771.7400 | 0.00e+00 | PASS |
+| q2_net_gmv_Gurugram | 17,017,372.6600 | 17,017,372.6600 | 0.00e+00 | PASS |
+| q2_net_gmv_Hyderabad | 16,815,852.5200 | 16,815,852.5200 | 0.00e+00 | PASS |
+| q2_net_gmv_Mumbai | 29,164,027.4900 | 29,164,027.4900 | 0.00e+00 | PASS |
+| q3_night_share_pct | 16.8904 | 16.8904 | 0.00e+00 | PASS |
+| q4_aov_day | 575.3008 | 575.3008 | 1.14e-13 | PASS |
+| q4_aov_night | 475.0760 | 475.0760 | -5.68e-14 | PASS |
+| q5_on_time_pct_day | 66.5840 | 66.5840 | -1.42e-14 | PASS |
+| q5_on_time_pct_night | 80.3122 | 80.3122 | 1.42e-14 | PASS |
+| q6_cm_per_order_day | 94.8829 | 94.8829 | -2.84e-14 | PASS |
+| q6_cm_per_order_night | -24.3633 | -24.3633 | 3.55e-15 | PASS |
+| q7_city_cm_Bengaluru | -4.6924 | -4.6924 | 0.00e+00 | PASS |
+| q7_city_cm_Gurugram | -53.4877 | -53.4877 | -7.11e-15 | PASS |
+| q7_city_cm_Hyderabad | -54.6731 | -54.6731 | 0.00e+00 | PASS |
+| q7_city_cm_Mumbai | -12.3390 | -12.3390 | 1.78e-15 | PASS |
+| q8_night_customers | 8,968.0000 | 8,968.0000 | 0.00e+00 | PASS |
+| q8_repeat_rate_pct | 85.7159 | 85.7159 | 0.00e+00 | PASS |
+| q8_repeaters | 7,687.0000 | 7,687.0000 | 0.00e+00 | PASS |
+| q9_refund_rate_pct_day | 1.8104 | 1.8104 | -4.44e-16 | PASS |
+| q9_refund_rate_pct_night | 2.7188 | 2.7188 | 0.00e+00 | PASS |
+| raw_rows | 340,249.0000 | 340,249.0000 | 0.00e+00 | PASS |
+| clean_order_rows | 325,642.0000 | 325,642.0000 | 0.00e+00 | PASS |
+| refund_rows | 10,005.0000 | 10,005.0000 | 0.00e+00 | PASS |
+| test_rows_removed | 900.0000 | 900.0000 | 0.00e+00 | PASS |
+| cancelled | 8,661.0000 | 8,661.0000 | 0.00e+00 | PASS |
+| total_refunds | 3,374,553.4500 | 3,374,553.4500 | 0.00e+00 | PASS |
+| total_gmv | 179,631,206.2000 | 179,631,206.2000 | 0.00e+00 | PASS |
+| total_net_gmv | 176,256,652.7500 | 176,256,652.7500 | 0.00e+00 | PASS |
+| total_discount | 3,707,360.8100 | 3,707,360.8100 | -4.66e-10 | PASS |
+| total_fee | 4,654,295.0000 | 4,654,295.0000 | 0.00e+00 | PASS |
+| total_cm | 26,620,502.2268 | 26,620,502.2268 | 3.73e-09 | PASS |
+| rows_only_in_one_engine | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| rows_with_different_IST_time | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| rows_with_different_night_flag | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| rows_with_different_launch_flag | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| rows_with_different_city | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| max_abs_row_margin_difference | 0.0000 | 0.0000 | 1.14e-13 | PASS |
+| night_flag_violations | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| app_vs_legacy_pairs_not_330_min_apart | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| order_id_not_unique_after_cleaning | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| store_cost_allocated_plus_empty | 2,060,800.0000 | 2,060,800.0000 | 0.00e+00 | PASS |
+| night_total_two_ways | -714,893.0512 | -714,893.0512 | -1.16e-10 | PASS |
+| unmatched_customer_id | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| unmatched_store_id | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| unmatched_rider_id | 0.0000 | 0.0000 | 0.00e+00 | PASS |
+| exp_users_control | 20,902.0000 | 20,902.0000 | 0.00e+00 | PASS |
+| exp_night_orders_control | 0.6501 | 0.6501 | 1.11e-16 | PASS |
+| exp_day_orders_control | 3.4213 | 3.4213 | 0.00e+00 | PASS |
+| exp_converted_night_control | 0.2118 | 0.2118 | 0.00e+00 | PASS |
+| exp_night_cm_control | 38.4422 | 38.4422 | 0.00e+00 | PASS |
+| exp_total_cm_before_store_control | 362.1180 | 362.1180 | 5.68e-14 | PASS |
+| exp_pre_orders_control | 3.4141 | 3.4141 | -4.44e-16 | PASS |
+| exp_users_free_delivery | 21,098.0000 | 21,098.0000 | 0.00e+00 | PASS |
+| exp_night_orders_free_delivery | 0.7467 | 0.7467 | 1.11e-16 | PASS |
+| exp_day_orders_free_delivery | 3.4539 | 3.4539 | -4.44e-16 | PASS |
+| exp_converted_night_free_delivery | 0.2153 | 0.2153 | 5.55e-17 | PASS |
+| exp_night_cm_free_delivery | 25.7081 | 25.7081 | 3.55e-15 | PASS |
+| exp_total_cm_before_store_free_delivery | 354.3653 | 354.3653 | 5.68e-14 | PASS |
+| exp_pre_orders_free_delivery | 3.4076 | 3.4076 | 0.00e+00 | PASS |

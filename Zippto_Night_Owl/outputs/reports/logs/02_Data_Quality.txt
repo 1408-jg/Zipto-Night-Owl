@@ -1,0 +1,66 @@
+--- Row count and distinct order IDs
+ raw_rows | distinct_ids 
+----------+--------------
+   340249 |       336547
+(1 row)
+
+--- Exact duplicate rows (extra copies over all 15 source columns)
+ exact_duplicate_rows 
+----------------------
+                 1133
+(1 row)
+
+--- How many rows each repeated order_id has
+ rows_per_id |  ids   
+-------------+--------
+           1 | 332845
+           2 |   3702
+(2 rows)
+
+--- City spellings (brackets expose trailing spaces)
+     city     | row_count 
+--------------+-----------
+ [Bengaluru]  |     80300
+ [Mumbai]     |     72839
+ [Gurugram]   |     42640
+ [Hyderabad]  |     42111
+ [Bombay]     |     15687
+ [mumbai]     |     15577
+ [bengaluru ] |     11624
+ [Bangalore]  |     11578
+ [BLR]        |     11501
+ [Gurgaon]    |      9228
+ [gurugram]   |      9088
+ [hyderabad ] |      9041
+ [Hyd]        |      9035
+(13 rows)
+
+--- Timestamp convention by source system
+ source_system | is_utc | row_count 
+---------------+--------+-----------
+ app           | f      |    238025
+ legacy_pos    | t      |    102224
+(2 rows)
+
+--- Status, sign of GMV and missing delivery time
+  status   | row_count | negative_gmv | missing_delivery_time 
+-----------+-----------+--------------+-----------------------
+ CANCELLED |      8793 |            0 |                  8793
+ DELIVERED |    321328 |            0 |                     0
+ REFUNDED  |     10128 |        10128 |                 10128
+(3 rows)
+
+--- Test orders
+ customer_id | row_count | min_gmv | max_gmv 
+-------------+-----------+---------+---------
+ C_TEST_QA   |       917 |     1.0 |     1.0
+(1 row)
+
+--- Unmatched foreign keys (LEFT JOIN, keep rows with no parent)
+   key    | unmatched 
+----------+-----------
+ store    |         0
+ rider    |         0
+ customer |       917
+(3 rows)
+

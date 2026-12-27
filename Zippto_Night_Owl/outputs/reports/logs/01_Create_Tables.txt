@@ -1,0 +1,18 @@
+psql:sql/01_Create_Tables.sql:4: NOTICE:  drop cascades to 17 other objects
+DETAIL:  drop cascades to table zippto.raw_orders
+drop cascades to table zippto.customers
+drop cascades to table zippto.stores
+drop cascades to table zippto.riders
+drop cascades to table zippto.experiment_assignment
+drop cascades to table zippto.rider_cost
+drop cascades to table zippto.cost_sheet
+drop cascades to table zippto.city_map
+drop cascades to table zippto.stg_orders
+drop cascades to table zippto.dedup_orders
+drop cascades to table zippto.clean_orders
+drop cascades to table zippto.clean_refunds
+drop cascades to view zippto.delivered_orders
+drop cascades to view zippto.store_nights
+drop cascades to table zippto.order_economics
+drop cascades to table zippto.sql_results
+drop cascades to table zippto.user_metrics

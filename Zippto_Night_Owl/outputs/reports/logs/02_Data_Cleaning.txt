@@ -1,0 +1,11 @@
+duplicate rows removed: 3702
+                                    issue  ...  rows_after
+0             Inconsistent city spellings  ...      340249
+1            UTC and IST timestamps mixed  ...      340249
+2                    Exact duplicate rows  ...      339116
+3  Repeated order_id (same business data)  ...      336547
+4                             Test orders  ...      335647
+5         Refunds stored as negative rows  ...      325642
+6                        Cancelled orders  ...      325642
+
+[7 rows x 4 columns]

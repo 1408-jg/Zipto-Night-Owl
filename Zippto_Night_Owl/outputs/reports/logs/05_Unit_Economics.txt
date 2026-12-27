@@ -1,0 +1,57 @@
+--- Night vs day: gross, refunded and net GMV, then per-order costs
+ night_day | orders |  gross_gmv  | refunded_gmv |   net_gmv   | net_rev | rider | packaging | store | cm_per_order |  total_cm   
+-----------+--------+-------------+--------------+-------------+---------+-------+-----------+-------+--------------+-------------
+ day       | 144383 | 83063651.18 |   1503782.75 | 81559868.43 |  136.69 | 34.81 |      7.00 |  0.00 |        94.88 | 13699481.55
+ night     |  29343 | 13940154.26 |    378998.28 | 13561155.98 |  110.87 | 58.00 |      7.00 | 70.23 |       -24.36 |  -714893.05
+(2 rows)
+
+--- City x night/day
+   city    | night_day | orders | cm_per_order | total_cm 
+-----------+-----------+--------+--------------+----------
+ Bengaluru | day       |  48679 |        94.67 |  4608598
+ Bengaluru | night     |  10070 |        -4.69 |   -47253
+ Gurugram  | day       |  25770 |        95.35 |  2457099
+ Gurugram  | night     |   5239 |       -53.49 |  -280222
+ Hyderabad | day       |  25581 |        94.91 |  2427876
+ Hyderabad | night     |   5061 |       -54.67 |  -276700
+ Mumbai    | day       |  44353 |        94.83 |  4205908
+ Mumbai    | night     |   8973 |       -12.34 |  -110718
+(8 rows)
+
+--- Hour band
+   hour_band   | orders | cm_per_order 
+---------------+--------+--------------
+ 00-03 (night) |  29343 |       -24.36
+ 04-11         |  30545 |        95.25
+ 12-17         |  49634 |        96.14
+ 18-21         |  49548 |        95.53
+ 22-23         |  14656 |        87.68
+(5 rows)
+
+--- Store-night profitability and break-even volume
+ store_nights | empty_nights | profitable_nights | avg_orders | breakeven_orders 
+--------------+--------------+-------------------+------------+------------------
+          896 |            0 |               101 |      32.75 |             50.1
+(1 row)
+
+--- Night stores ranked (window function)
+ store_id |   city    | orders | total_profit | store_rank 
+----------+-----------+--------+--------------+------------
+ SBEN01   | Bengaluru |   2588 |        -6753 |          1
+ SBEN00   | Bengaluru |   2517 |       -13036 |          2
+ SBEN03   | Bengaluru |   2471 |       -13522 |          3
+ SBEN02   | Bengaluru |   2494 |       -13942 |          4
+ SMUM02   | Mumbai    |   2311 |       -21480 |          5
+ SMUM00   | Mumbai    |   2169 |       -28250 |          6
+ SMUM01   | Mumbai    |   2248 |       -28377 |          7
+ SMUM03   | Mumbai    |   2245 |       -32610 |          8
+ SHYD03   | Hyderabad |   1298 |       -67642 |          9
+ SGUR02   | Gurugram  |   1308 |       -68146 |         10
+ SHYD01   | Hyderabad |   1263 |       -69080 |         11
+ SHYD02   | Hyderabad |   1240 |       -69563 |         12
+ SHYD00   | Hyderabad |   1260 |       -70416 |         13
+ SGUR03   | Gurugram  |   1322 |       -70497 |         14
+ SGUR01   | Gurugram  |   1340 |       -70707 |         15
+ SGUR00   | Gurugram  |   1269 |       -70873 |         16
+(16 rows)
+

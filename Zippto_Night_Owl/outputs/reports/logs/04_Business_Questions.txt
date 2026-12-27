@@ -1,0 +1,48 @@
+ city_rank |   city    |   net_gmv   
+-----------+-----------+-------------
+         1 | Bengaluru | 32123771.74
+         2 | Mumbai    | 29164027.49
+         3 | Gurugram  | 17017372.66
+         4 | Hyderabad | 16815852.52
+(4 rows)
+
+ worst_city | cm_per_night_order 
+------------+--------------------
+ Hyderabad  |             -54.67
+(1 row)
+
+--- ANSWERS
+             metric             |     value     
+--------------------------------+---------------
+ q1_delivered_orders            |   316981.0000
+ q2_net_gmv_Bengaluru           | 32123771.7400
+ q2_net_gmv_Gurugram            | 17017372.6600
+ q2_net_gmv_Hyderabad           | 16815852.5200
+ q2_net_gmv_Mumbai              | 29164027.4900
+ q3_night_share_pct             |       16.8904
+ q4_aov_day                     |      575.3008
+ q4_aov_night                   |      475.0760
+ q5_on_time_pct_day             |       66.5840
+ q5_on_time_pct_night           |       80.3122
+ q6_cm_per_order_day            |       94.8829
+ q6_cm_per_order_night          |      -24.3633
+ q7_city_cm_Bengaluru           |       -4.6924
+ q7_city_cm_Gurugram            |      -53.4877
+ q7_city_cm_Hyderabad           |      -54.6731
+ q7_city_cm_Mumbai              |      -12.3390
+ q8_night_customers             |     8968.0000
+ q8_repeat_rate_pct             |       85.7159
+ q8_repeaters                   |     7687.0000
+ q9_refund_rate_pct_day         |        1.8104
+ q9_refund_rate_pct_night       |        2.7188
+ q10_duplicate_rows_removed     |     3702.0000
+ q11_utc_raw_rows               |   102224.0000
+ q12_lift_pct                   |       14.8550
+ q12_night_orders_control       |    13589.0000
+ q12_night_orders_free_delivery |    15754.0000
+ q12_per_user_control           |        0.6501
+ q12_per_user_free_delivery     |        0.7467
+ q12_users_control              |    20902.0000
+ q12_users_free_delivery        |    21098.0000
+(30 rows)
+
